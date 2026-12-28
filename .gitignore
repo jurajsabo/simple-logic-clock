@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# IDE
+.idea/
+
+# Virtual environments
+.venv/
+venv/
+
+# manufacturing/ is not ignored: others need these files to manufacture the clock
+
+# KiCad leftovers
+*.kicad_prl
+*.lck
+*-backups/
+fp-info-cache
