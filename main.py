@@ -3,10 +3,9 @@
 
 
 import os
-import sys
 
-from lib.project     import find_project_dir
-from lib.kicad       import find_kicad_cli, run_kicad, use_default_libraries
+from lib.project     import find_script_dir, find_project_dir, read_maker
+from lib.kicad       import find_kicad_cli, check_setup
 from lib.check       import check_board, copy_design
 from lib.gerbers     import export_gerbers, pack_zip
 from lib.bom         import make_bom
@@ -22,54 +21,17 @@ from lib.pictures    import make_pictures, make_schematic_picture
 
 
 # STEP 1: Say where things are
-# What:   Finds the KiCad project, kicad-cli and the folders, and reads the maker's name.
+# What:   Finds the KiCad project, kicad-cli and the folders, names the files, and reads the maker's name.
 # Why:    Every later step needs these, and nobody has to type paths by hand.
-# Input:  the KiCad projects folder, and the KiCad program folders on this computer.
+# Input:  the KiCad projects folder, the KiCad program folders, and the command line.
 # Output: no files, only the paths kept in the program (also the one to kicad-cli).
-
-if '__file__' in globals():      # running main.py as a file
-    SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-else:                            # Python Console: there is no file
-    SCRIPT_DIR = os.getcwd()
-
+SCRIPT_DIR        = find_script_dir()
 HARDWARE_DIR      = os.path.join(SCRIPT_DIR, 'hardware')
 MANUFACTURING_DIR = os.path.join(SCRIPT_DIR, 'manufacturing')
 
 PROJECT_DIR = find_project_dir(SCRIPT_DIR)
 KICAD_CLI   = find_kicad_cli()
-
-print('PROJECT', PROJECT_DIR)
-print('CLI', KICAD_CLI)
-print('MANUFACTURING', MANUFACTURING_DIR)
-
-# the maker's name is optional: python main.py jlcpcb
-maker = 'generic'                                    # default
-if '__file__' in globals() and len(sys.argv) > 1:    # only when run as a file
-    maker = sys.argv[1].lower()
-
-if maker not in ['pcbway', 'jlcpcb', 'generic']:
-    print('No special format for', maker + ', using the generic one')
-    maker = 'generic'
-
-
-# STEP 2: Check that KiCad is installed
-# What:   Checks that KiCad and the project were found, and prepares the remaining paths.
-# Why:    Better to stop here with a clear message than to fail in the middle.
-# Input:  the path to kicad-cli from step 1.
-# Output: no files, a message in the console (the version, or 'KiCad was not found').
-
-if KICAD_CLI is None:
-    print('KiCad was not found, please install it')
-    sys.exit(1)
-
-if PROJECT_DIR is None:
-    print('Stopped: the KiCad clock project was not found')
-    sys.exit(1)
-
-result = run_kicad(KICAD_CLI, ['version'], 'KiCad does not answer')
-print('KiCad version:', result.stdout.strip())
-
-temp_config = use_default_libraries(KICAD_CLI, result.stdout)
+maker       = read_maker()    # the maker's name is optional: python main.py jlcpcb
 
 # inputs, always from the hardware folder, so it works the same for everybody
 board     = os.path.join(HARDWARE_DIR, 'clock.kicad_pcb')
@@ -84,7 +46,17 @@ image_dir     = os.path.join(MANUFACTURING_DIR, 'images')
 gerber_dir    = os.path.join(MANUFACTURING_DIR, 'gerber')
 drill_dir     = os.path.join(MANUFACTURING_DIR, 'drill')
 
-os.makedirs(MANUFACTURING_DIR, exist_ok = True)
+print('PROJECT', PROJECT_DIR)
+print('CLI', KICAD_CLI)
+print('MANUFACTURING', MANUFACTURING_DIR)
+
+
+# STEP 2: Check that KiCad is installed
+# What:   Checks that KiCad and the project were found, and prepares KiCad's libraries.
+# Why:    Better to stop here with a clear message than to fail in the middle.
+# Input:  the path to kicad-cli and the project folder from step 1.
+# Output: a message in the console (the version, or 'KiCad was not found').
+temp_config = check_setup(KICAD_CLI, PROJECT_DIR)    # keep it, the folder lives as long as this name
 
 
 # STEP 3: Copy the design and check the board

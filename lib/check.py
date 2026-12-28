@@ -19,6 +19,8 @@ def check_board(KICAD_CLI, board, report):
     Output:
         nothing returned, writes the report file and prints the summary
     '''
+    os.makedirs(os.path.dirname(report), exist_ok = True)    # the first file we write there
+
     check = run_kicad(KICAD_CLI, ['pcb', 'drc', '--output', report, '--severity-all', '--schematic-parity', '--exit-code-violations', board], 'The board check failed, see ' + report)
     print('KiCad check:', check.stdout)
 

@@ -1,5 +1,39 @@
 import os
+import sys
 from glob import glob
+
+
+def find_script_dir():
+    '''
+    Find the folder of this program, also from the Python Console.
+
+    Input:
+        nothing
+    Output:
+        the folder of main.py
+    '''
+    lib_dir = os.path.dirname(os.path.abspath(__file__))
+    return os.path.dirname(lib_dir)    # main.py is one folder above lib
+
+
+def read_maker():
+    '''
+    Read the maker's name from the command line, like python main.py jlcpcb.
+
+    Input:
+        nothing, reads sys.argv
+    Output:
+        'pcbway', 'jlcpcb' or 'generic' (also when no name or an unknown one is given)
+    '''
+    maker = 'generic'                                                        # default
+    if len(sys.argv) > 1 and os.path.basename(sys.argv[0]) == 'main.py':    # only when run as a file
+        maker = sys.argv[1].lower()
+
+    if maker not in ['pcbway', 'jlcpcb', 'generic']:
+        print('No special format for', maker + ', using the generic one')
+        maker = 'generic'
+
+    return maker
 
 
 def find_project_dir(SCRIPT_DIR):

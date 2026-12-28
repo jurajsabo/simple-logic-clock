@@ -72,6 +72,31 @@ def run_kicad(KICAD_CLI, arguments, error_message):
     return result
 
 
+def check_setup(KICAD_CLI, PROJECT_DIR):
+    '''
+    Stop if KiCad or the project is missing, and prepare KiCad's libraries.
+
+    Input:
+        KICAD_CLI:   the path to kicad-cli, or None
+        PROJECT_DIR: the KiCad project folder, or None
+    Output:
+        the temporary settings folder, or None if it was not needed.
+        Keep it in a variable, the folder is deleted when nothing holds it.
+    '''
+    if KICAD_CLI is None:
+        print('KiCad was not found, please install it')
+        sys.exit(1)
+
+    if PROJECT_DIR is None:
+        print('Stopped: the KiCad clock project was not found')
+        sys.exit(1)
+
+    result = run_kicad(KICAD_CLI, ['version'], 'KiCad does not answer')
+    print('KiCad version:', result.stdout.strip())
+
+    return use_default_libraries(KICAD_CLI, result.stdout)
+
+
 def use_default_libraries(KICAD_CLI, version_text):
     '''
     A KiCad that was never opened has no library list, then the board check reports
