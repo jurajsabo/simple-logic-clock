@@ -36839,9 +36839,21 @@
 		)
 	)
 	(gr_text "clock  through-hole  rev 1.0  2026-12-22"
-		(at 135 129 0)
+		(at 135 127.8 0)
 		(layer "B.SilkS")
 		(uuid "5eb4c39c-8801-4f96-a8df-0e7911677faa")
+		(effects
+			(font
+				(size 1.8 1.8)
+				(thickness 0.27)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "author  Juraj Sabo"
+		(at 135 131.199999 0)
+		(layer "B.SilkS")
+		(uuid "064e9ddc-6bd5-4146-bb0e-02638544c69c")
 		(effects
 			(font
 				(size 1.8 1.8)
