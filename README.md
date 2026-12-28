@@ -1,5 +1,7 @@
 # The Clock
 
+**Version:** 1.0
+
 A six-digit digital clock built from through-hole CD4000 logic chips, with a DS3231 module, powered by USB or 3x AA batteries.
 It was built on purpose with electronic logic only: no microcontroller and no software runs the clock.
 The hardware and the code are open-source.
