@@ -5,7 +5,7 @@ from glob import glob
 from lib.kicad import run_kicad
 
 # the files of the design, kept in the hardware folder
-DESIGN_FILES = ['clock.kicad_sch', 'clock.kicad_pcb', 'clock.kicad_pro', 'clock.kicad_sym', 'sym-lib-table', 'fp-lib-table']
+DESIGN_FILES = ['clock.kicad_sch', 'clock.kicad_pcb', 'clock.kicad_pro', 'clock.kicad_dru', 'clock.kicad_sym','sym-lib-table', 'fp-lib-table']
 
 
 def check_board(KICAD_CLI, board, report):

@@ -71,9 +71,9 @@ print('KiCad version:', result.stdout.strip())
 
 temp_config = use_default_libraries(KICAD_CLI, result.stdout)
 
-# inputs
-board     = os.path.join(PROJECT_DIR, 'clock.kicad_pcb')
-schematic = os.path.join(PROJECT_DIR, 'clock.kicad_sch')
+# inputs, always from the hardware folder, so it works the same for everybody
+board     = os.path.join(HARDWARE_DIR, 'clock.kicad_pcb')
+schematic = os.path.join(HARDWARE_DIR, 'clock.kicad_sch')
 
 # outputs
 report        = os.path.join(MANUFACTURING_DIR, 'drc_report.txt')
@@ -87,13 +87,13 @@ drill_dir     = os.path.join(MANUFACTURING_DIR, 'drill')
 os.makedirs(MANUFACTURING_DIR, exist_ok = True)
 
 
-# STEP 3: Check the board
-# What:   Runs KiCad's design rules check, then copies the checked design into hardware.
-# Why:    We never pay a factory for a board with mistakes, and others get a design that passed.
-# Input:  clock.kicad_pcb, clock.kicad_sch
-# Output: drc_report.txt (KiCad's report) and, if the board passed, a copy of the design in hardware.
-check_board(KICAD_CLI, board, report)
+# STEP 3: Copy the design and check the board
+# What:   Copies the KiCad project into hardware, then runs KiCad's design rules check on it.
+# Why:    All later steps work from hardware, and we never pay a factory for a board with mistakes.
+# Input:  the KiCad project folder (nothing is copied if we already work from hardware).
+# Output: the design in hardware, and drc_report.txt (KiCad's report).
 copy_design(PROJECT_DIR, HARDWARE_DIR)
+check_board(KICAD_CLI, board, report)
 
 
 # STEP 4: Make the Gerber and drill files

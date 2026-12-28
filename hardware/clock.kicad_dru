@@ -1,0 +1,10 @@
+(version 1)
+# Extra-safe factory limits for the clock board (about 2 to 4 times what PCBWay needs).
+(rule "gap between copper" (constraint clearance (min 0.3mm)))
+(rule "track width" (constraint track_width (min 0.3mm)))
+(rule "via size" (constraint via_diameter (min 0.9mm)))
+(rule "drill size" (constraint hole_size (min 0.4mm)))
+(rule "copper ring around a hole" (constraint annular_width (min 0.2mm)))
+(rule "hole to hole" (constraint hole_to_hole (min 0.5mm)))
+(rule "copper to hole" (constraint hole_clearance (min 0.3mm)))
+(rule "copper to board edge" (constraint edge_clearance (min 1mm)))
