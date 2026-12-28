@@ -4,6 +4,7 @@
 
 import os
 
+from config          import MAKER
 from lib.project     import find_script_dir, find_project_dir, read_maker
 from lib.kicad       import find_kicad_cli, check_setup
 from lib.check       import check_board, copy_design
@@ -25,7 +26,7 @@ def main():
     Make all the manufacturing files of the clock, step by step.
 
     Input:
-        nothing, the maker's name is read from the command line
+        nothing, the maker's name comes from the command line or config.py
     Output:
         nothing returned, writes the hardware and manufacturing folders
     '''
@@ -40,7 +41,7 @@ def main():
 
     PROJECT_DIR = find_project_dir(SCRIPT_DIR)
     KICAD_CLI   = find_kicad_cli()
-    maker       = read_maker()    # the maker's name is optional: python main.py jlcpcb
+    maker       = read_maker(MAKER)    # from the command line, otherwise MAKER from config.py
 
     # inputs, always from the hardware folder, so it works the same for everybody
     board     = os.path.join(HARDWARE_DIR, 'clock.kicad_pcb')

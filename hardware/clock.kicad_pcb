@@ -36838,7 +36838,7 @@
 			)
 		)
 	)
-	(gr_text "clock  through-hole  rev 1.0  2026-12-22"
+	(gr_text "through-hole  rev 1.0  2026-12-22"
 		(at 135 127.8 0)
 		(layer "B.SilkS")
 		(uuid "5eb4c39c-8801-4f96-a8df-0e7911677faa")

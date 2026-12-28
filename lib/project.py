@@ -16,16 +16,16 @@ def find_script_dir():
     return os.path.dirname(lib_dir)    # main.py is one folder above lib
 
 
-def read_maker():
+def read_maker(default_maker):
     '''
     Read the maker's name from the command line, like python main.py jlcpcb.
 
     Input:
-        nothing, reads sys.argv
+        default_maker: the maker to use when no name is on the command line
     Output:
-        'pcbway', 'jlcpcb' or 'generic' (also when no name or an unknown one is given)
+        'pcbway', 'jlcpcb' or 'generic' (also for an unknown name)
     '''
-    maker = 'generic'                                                        # default
+    maker = default_maker.lower()
     if len(sys.argv) > 1 and os.path.basename(sys.argv[0]) == 'main.py':    # only when run as a file
         maker = sys.argv[1].lower()
 
